@@ -1,2 +1,0 @@
-# Uy
-Real Estate
