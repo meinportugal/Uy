@@ -1,0 +1,396 @@
+{
+  "checkedAt": "2026-11-30T23:14:32Z",
+  "total": 27,
+  "succeeded": 27,
+  "failed": 0,
+  "changed": 7,
+  "results": [
+    {
+      "id": 1,
+      "name": "Vivo Life Rivera",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/vivo-life-rivera",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 2,
+      "name": "DOO Aura",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/doo-aura",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 3,
+      "name": "HUB by Block",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/hub-vmp",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 4,
+      "name": "DOO Bravo",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/doo-bravo",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 5,
+      "name": "Rosso by Block",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/rosso",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 6,
+      "name": "Lúmina",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/lumina",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "prices.0",
+          "before": 110500,
+          "after": 99450
+        },
+        {
+          "field": "prices.1",
+          "before": 139800,
+          "after": 125820
+        },
+        {
+          "field": "prices.2",
+          "before": 177300,
+          "after": 159570
+        }
+      ]
+    },
+    {
+      "id": 7,
+      "name": "Now Salterain",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/now-salterain",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 8,
+      "name": "Genaro Chaná",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/genaro-chana",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 9,
+      "name": "Arcadia II",
+      "status": "partial",
+      "message": "Источник прочитан; часть полей сохранена с предыдущими датами",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/arcadia-ii",
+      "retainedFields": [
+        "expenses"
+      ],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 10,
+      "name": "Oblivion",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/oblivion",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 11,
+      "name": "DOO Salterain II",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/doo-salterain-ii",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 12,
+      "name": "City Homes",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/city-homes",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "stage",
+          "before": "Предпродажа (en pozo)",
+          "after": "В строительстве (en obra)"
+        }
+      ]
+    },
+    {
+      "id": 13,
+      "name": "Dröm Rivera",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/drom-rivera",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 14,
+      "name": "Site Charrúa",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/site-charrua",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "prices.0",
+          "before": 89900,
+          "after": 91698
+        },
+        {
+          "field": "prices.1",
+          "before": 123800,
+          "after": 127300
+        },
+        {
+          "field": "expenses",
+          "before": "",
+          "after": "4%"
+        }
+      ]
+    },
+    {
+      "id": 15,
+      "name": "Miraf Haedo 3",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/miraf-haedo-3",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "garage",
+          "before": 19000,
+          "after": 20000
+        }
+      ]
+    },
+    {
+      "id": 16,
+      "name": "Gala Rock",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/gala-beat",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 17,
+      "name": "Nostrum Cordón",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/nostrum-cordon",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 18,
+      "name": "Nouveau Roxlo",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/nouveau-roxlo",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 19,
+      "name": "Rimet 1930",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/rimet-1930",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 20,
+      "name": "Delta Blanes",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/delta-blanes",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 21,
+      "name": "Ágora Constituyente",
+      "status": "partial",
+      "message": "Источник прочитан; часть полей сохранена с предыдущими датами",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://ingar.com.uy/proyecto/agora-constituyente",
+      "retainedFields": [
+        "date",
+        "stage"
+      ],
+      "warnings": [],
+      "sourceListDate": "2026-10",
+      "changes": [
+        {
+          "field": "availability.availableTotal",
+          "before": null,
+          "after": 29
+        }
+      ]
+    },
+    {
+      "id": 22,
+      "name": "Dröm Acevedo",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/drom-acevedo",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 23,
+      "name": "Ventura Uptown",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/ventura-uptown",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "prices.0",
+          "before": 126900,
+          "after": 122900
+        },
+        {
+          "field": "prices.1",
+          "before": 169400,
+          "after": 162400
+        },
+        {
+          "field": "prices.2",
+          "before": 189900,
+          "after": 175900
+        }
+      ]
+    },
+    {
+      "id": 24,
+      "name": "Blend Soho",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/blend-soho",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": [
+        {
+          "field": "prices.0",
+          "before": 110900,
+          "after": 117900
+        },
+        {
+          "field": "prices.1",
+          "before": 157900,
+          "after": 151900
+        },
+        {
+          "field": "prices.2",
+          "before": 252900,
+          "after": 237900
+        }
+      ]
+    },
+    {
+      "id": 25,
+      "name": "Tribeca by Block",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/tribeca-sa9",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 26,
+      "name": "Nostrum Uruguay Centro",
+      "status": "ok",
+      "message": "Основные коммерческие данные проверены",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/nostrum-uruguay",
+      "retainedFields": [],
+      "warnings": [],
+      "changes": []
+    },
+    {
+      "id": 27,
+      "name": "Tres Cruces Plaza",
+      "status": "partial",
+      "message": "Источник прочитан; часть полей сохранена с предыдущими датами",
+      "attemptedAt": "2026-11-30T23:14:32Z",
+      "source": "https://prop.com.uy/proyectos/tres-cruces-plaza",
+      "retainedFields": [
+        "prices.1"
+      ],
+      "warnings": [],
+      "changes": []
+    }
+  ]
+}

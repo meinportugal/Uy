@@ -1,0 +1,15 @@
+{
+  "schemaVersion": 1,
+  "snapshots": [
+    {
+      "version": "20261106T121349Z-baseline",
+      "createdAt": "2026-11-06T12:13:49Z",
+      "url": "snapshots/20261106T121349Z-baseline.csv"
+    },
+    {
+      "version": "20261130T231432Z-verified",
+      "createdAt": "2026-11-30T23:14:32Z",
+      "url": "snapshots/20261130T231432Z-verified.csv"
+    }
+  ]
+}
