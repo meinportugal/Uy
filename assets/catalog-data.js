@@ -29,10 +29,12 @@
     if(new Date(s.slice(0,10)+'T00:00:00Z').toISOString().slice(0,10)!==s.slice(0,10))throw Error('Несуществующая календарная дата CSV.');
     return s;
   }
-  function decode(text,baseline) {
+  function decode(text,baseline,{allowSubset=false}={}) {
     const rows=parse(text),head=rows.shift();
     if(JSON.stringify(head)!==JSON.stringify(headers))throw Error('Файл данных имеет неизвестную схему.');
-    if(rows.length!==baseline.length)throw Error('CSV содержит неполный список проектов.');
+    // Older snapshots can contain a reviewed subset. Current data stays strict:
+    // callers must explicitly opt in when reading a historical snapshot.
+    if(!rows.length||rows.length>baseline.length||(!allowSubset&&rows.length!==baseline.length))throw Error('CSV содержит неполный список проектов.');
     const known=new Map(baseline.map(p=>[p.id,p])),seen=new Set();let meta;
     const projects=rows.map(cells=>{
       if(cells.length!==headers.length)throw Error('Повреждена строка CSV.');

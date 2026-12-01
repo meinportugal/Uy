@@ -56,12 +56,14 @@ def dumps(projects, meta):
         writer.writerow(row)
     return '\ufeff' + buffer.getvalue()
 
-def loads(text, baseline):
+def loads(text, baseline, *, allow_subset=False):
     reader = csv.DictReader(io.StringIO(text.lstrip('\ufeff'), newline=''))
     if reader.fieldnames != HEADERS:
         raise ValueError('Столбцы CSV не совпадают со схемой 1. Используйте файл, созданный update_data.py.')
     rows = list(reader)
-    if len(rows) != len(baseline):
+    # Historical snapshots may predate additions to the catalogue. The default
+    # still requires a complete current snapshot, so a truncated upload fails.
+    if not rows or len(rows) > len(baseline) or (not allow_subset and len(rows) != len(baseline)):
         raise ValueError('Количество проектов в CSV не совпадает с каталогом.')
     expected = {p['id']: p for p in baseline}
     seen = set()

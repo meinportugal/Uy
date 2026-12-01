@@ -1,6 +1,7 @@
 """Conservative public-source refresh. Standard library only, no storage side effects.
 
-Only fixed PROP project pages and the original INGAR Agora page are read.
+Only fixed PROP pages, the INGAR Agora page and allowlisted Mamba project pages are read.
+The multi-project OX homepage requires manual review and is never price-parsed.
 Missing/unrecognized fields retain the previous value with its own evidence date.
 Tax status and ANV evidence are deliberately never modified by this reader.
 """
@@ -21,9 +22,12 @@ MAX_BYTES = 2_500_000
 TIMEOUT_SECONDS = 22
 MONTHS = dict(zip('enero febrero marzo abril mayo junio julio agosto setiembre octubre noviembre diciembre'.split(), [f'{i:02}' for i in range(1, 13)]))
 MONTHS['septiembre'] = '09'
-ALIASES = {'nostrum-uruguay': ['Nostrum Uruguay'], 'rosso': ['Rosso'], 'gala-beat': ['Gala Rock']}
+ALIASES = {'nostrum-uruguay': ['Nostrum Uruguay'], 'rosso': ['Rosso'], 'gala-beat': ['Gala Rock'], 'br-2158': ['BR2158', 'BR 2158']}
 FIELDS = ('prices.0', 'prices.1', 'prices.2', 'garage', 'date', 'stage', 'expenses')
 MONEY = r'(?:\d{1,3}(?:[., \u00a0]\d{3})+(?:[.,]\d{1,2})?|\d{4,9}(?:[.,]\d{1,2})?|\d{1,3}(?:[.,]\d{1,2})?)'
+OX_MANUAL_MESSAGE = 'Для OX требуется ручная проверка: общий сайт содержит несколько проектов; цены и сроки автоматически не сопоставляются'
+BR_MANUAL_URL = 'https://www.delrey.com.uy/d/93749-BR2158-en-Cord%C3%B3n'
+BR_MANUAL_MESSAGE = 'BR2158: цены квартир опубликованы в отдельных объявлениях; требуется ручная сверка'
 
 
 def now_iso():
@@ -55,7 +59,7 @@ def canonical_url(url):
 def source_url(project):
     raw = project.get('links', [{}])[0].get('url', '')
     p = urllib.parse.urlsplit(raw)
-    allowed = (p.hostname == 'prop.com.uy' and re.fullmatch(r'/proyectos/[a-z0-9-]+/?', p.path)) or (p.hostname == 'ingar.com.uy' and p.path.rstrip('/') == '/proyecto/agora-constituyente')
+    allowed = (p.hostname == 'prop.com.uy' and re.fullmatch(r'/proyectos/[a-z0-9-]+/?', p.path)) or (p.hostname == 'ingar.com.uy' and p.path.rstrip('/') == '/proyecto/agora-constituyente') or (p.hostname == 'www.mambapropiedades.uy' and p.path.rstrip('/') in ('/obra-nueva/city-garden', '/obra-nueva/br-2158')) or (p.hostname == 'oxdesarrollos.uy' and p.path in ('', '/')) or raw == BR_MANUAL_URL
     if not (p.scheme == 'https' and not p.username and not p.password and not p.query and not p.fragment and p.port in (None, 443) and allowed):
         raise ValueError('Источник отсутствует в разрешённом списке')
     return raw
@@ -114,6 +118,11 @@ def available_count(html, primary, project, url):
     # These two labels explicitly identify a current total, unlike typology headers.
     for pattern in (r'\bDisponibles hoy\s*:?\s*(\d{1,4})\b', r'(?<![\d.,])(\d{1,4})\s+disponibles hoy\b'):
         values.extend(int(m[1]) for m in re.finditer(pattern, primary, re.I))
+    if urllib.parse.urlsplit(url).hostname == 'www.mambapropiedades.uy':
+        # Mamba's project hero explicitly labels the total. Unit-table rows and
+        # numberOfAccommodationUnits are not reliable inventory totals.
+        hero = re.split(r'\bDescripci[oó]n\b', primary, maxsplit=1, flags=re.I)[0]
+        values.extend(int(m[1]) for m in re.finditer(r'(?<![\d.,])(\d{1,4})\s+unidades disponibles\b', hero, re.I))
     accepted = {normalize(v) for v in [project['name'], *ALIASES.get(project['slug'], [])]}
     for match in re.finditer(r'<script\b[^>]*type=["\']application/ld\+json["\'][^>]*>(.*?)</script\s*>', html, re.I | re.S):
         try:
@@ -150,6 +159,10 @@ def parse_project(html, project, *, url=None, checked_at=None):
     """Return validated field proposals; never mutate project or write files."""
     url = url or source_url(project)
     checked_at = checked_at or now_iso()
+    if urllib.parse.urlsplit(url).hostname == 'oxdesarrollos.uy':
+        raise ValueError(OX_MANUAL_MESSAGE)
+    if url == BR_MANUAL_URL:
+        raise ValueError(BR_MANUAL_MESSAGE)
     if not isinstance(html, str) or not 100 <= len(html) <= MAX_BYTES:
         raise ValueError('Ответ не похож на страницу проекта или слишком велик')
     titles = [visible_text(m[1]) for m in re.finditer(r'<h1\b[^>]*>(.*?)</h1\s*>', html, re.I | re.S)]
@@ -165,7 +178,8 @@ def parse_project(html, project, *, url=None, checked_at=None):
     head = primary[:primary.index('Quiero más información')] if 'Quiero más información' in primary else primary[:1800]
     if re.search(r'just a moment|verify you are human|access denied|attention required|checking your browser', head, re.I):
         raise ValueError('Источник вернул проверку доступа')
-    if not re.search(r'USD|U\$S|US\$', primary):
+    inquiry_only = bool(re.search(r'Precios?\s*(?:desde\s*)?A consultar', head, re.I))
+    if not re.search(r'USD|U\$S|US\$', primary) and not inquiry_only:
         raise ValueError('На странице нет распознаваемых цен в USD')
     proposals, warnings = {}, []
 
@@ -192,7 +206,7 @@ def parse_project(html, project, *, url=None, checked_at=None):
         garage = one_value(amounts(section, r'(?:Garaje(?: simple)?|Cochera)\s+desde'), 'garage')
         if garage is not None:
             put('garage', garage, 1000, 150000)
-    else:
+    elif urllib.parse.urlsplit(url).hostname == 'ingar.com.uy':
         # Aggregate lowPrice may include another typology. Read available apartment rows only.
         values = [[], [], []]
         for row in re.finditer(r'<tr\b[^>]*>(.*?)</tr\s*>', html, re.I | re.S):
@@ -208,7 +222,30 @@ def parse_project(html, project, *, url=None, checked_at=None):
                 put('prices.' + str(i), min(value_list), 25000, 5_000_000)
         if not any(values):
             warnings.append('Таблица доступных квартир не распознана; старые цены сохранены')
-    dates = [MONTHS[normalize(m[1])] + '.' + m[2] for m in re.finditer(r'Entrega\s+([a-záéíóú]+)\s+(20\d{2})', head, re.I) if normalize(m[1]) in MONTHS]
+    elif urllib.parse.urlsplit(url).hostname == 'www.mambapropiedades.uy':
+        found_table = False
+        for table in re.finditer(r'<table\b[^>]*>(.*?)</table\s*>', html, re.I | re.S):
+            headers = [normalize(visible_text(m[1])) for m in re.finditer(r'<th\b[^>]*>(.*?)</th\s*>', table[1], re.I | re.S)]
+            if headers.count('al contado desde') != 1 or headers.count('tipo') != 1:
+                continue
+            found_table = True
+            cash_column, type_column = headers.index('al contado desde'), headers.index('tipo')
+            quoted = [[], [], []]
+            for row in re.finditer(r'<tr\b[^>]*>(.*?)</tr\s*>', table[1], re.I | re.S):
+                cells = [visible_text(m[1]) for m in re.finditer(r'<td\b[^>]*>(.*?)</td\s*>', row[1], re.I | re.S)]
+                if len(cells) != len(headers):
+                    continue
+                row_type = normalize(cells[type_column])
+                typology = {'monoambiente': 0, '1 dormitorio': 1, '2 dormitorios': 2}.get(row_type)
+                if typology is not None:
+                    quoted[typology].extend(amounts(cells[cash_column]))
+            for i, values in enumerate(quoted):
+                if values:
+                    put('prices.' + str(i), min(values), 25000, 5_000_000)
+        if not found_table:
+            warnings.append('Таблица с колонкой Al contado desde не распознана; старые цены сохранены')
+    delivery_text = primary if urllib.parse.urlsplit(url).hostname == 'www.mambapropiedades.uy' else head
+    dates = [MONTHS[normalize(m[1])] + '.' + m[2] for m in re.finditer(r'Entrega\s+([a-záéíóú]+)\s+(20\d{2})', delivery_text, re.I) if normalize(m[1]) in MONTHS]
     date = one_value(dates, 'date')
     if date:
         put('date', date)
@@ -227,8 +264,11 @@ def parse_project(html, project, *, url=None, checked_at=None):
             if re.match(r'Incluidos en el precio\b|Sin gastos|\d{1,2}(?:[.,]\d{1,2})?\s*%', value, re.I):
                 put('expenses', re.sub(r'\s+(%)', r'\1', value).rstrip('. '))
                 break
-    if not any(k.startswith('prices.') for k in proposals):
+    inquiry_only = bool(re.search(r'Precios?\s*(?:desde\s*)?A consultar', head, re.I))
+    if not any(k.startswith('prices.') for k in proposals) and not inquiry_only:
         raise ValueError('Не удалось однозначно определить цены по типам квартир')
+    if inquiry_only:
+        warnings.append('Цены основного источника — по запросу; отсутствие цены не означает отсутствие квартир')
     checks = {}
     for field in FIELDS:
         if field in proposals:
@@ -277,6 +317,10 @@ def refresh_projects(projects, progress_callback=None, *, fetcher=None, checked_
         url = project.get('links', [{}])[0].get('url')
         try:
             url = source_url(project)
+            if urllib.parse.urlsplit(url).hostname == 'oxdesarrollos.uy':
+                raise ValueError(OX_MANUAL_MESSAGE)
+            if url == BR_MANUAL_URL:
+                raise ValueError(BR_MANUAL_MESSAGE)
             parsed = parse_project(fetcher(project), project, url=url, checked_at=checked_at)
             changes = []
             for field, value in parsed['proposals'].items():

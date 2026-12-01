@@ -21,7 +21,9 @@ def main():
     args = parser.parse_args()
     try:
         baseline = json.loads((ROOT / 'projects.json').read_text(encoding='utf-8'))
-        projects, previous_meta = loads(args.source.read_text(encoding='utf-8-sig'), baseline)
+        projects, previous_meta = loads(args.source.read_text(encoding='utf-8-sig'), baseline, allow_subset=True)
+        existing_ids = {p['id'] for p in projects}
+        projects.extend(json.loads(json.dumps(p, ensure_ascii=False)) for p in baseline if p['id'] not in existing_ids)
         print('Источник:', args.source)
         print('Проверяю', len(projects), 'проектов. Исходные файлы сохраняются без изменений.')
         result = refresh_projects(projects)
@@ -53,7 +55,7 @@ def main():
             if relative.is_absolute() or '..' in relative.parts or relative.parts[:1] != ('snapshots',):
                 raise ValueError('Некорректный путь в истории снапшотов.')
             source_csv = prior_data_dir / relative
-            old_projects, old_meta = loads(source_csv.read_text(encoding='utf-8-sig'), baseline)
+            old_projects, old_meta = loads(source_csv.read_text(encoding='utf-8-sig'), baseline, allow_subset=True)
             if old_meta['version'] != entry['version']:
                 raise ValueError('Версия снапшота не совпадает с историей.')
             shutil.copyfile(source_csv, data_dir / relative)

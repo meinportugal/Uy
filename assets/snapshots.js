@@ -22,6 +22,9 @@
     const s=snapshots.get(version);if(!s)return;
     selectedVersion=version;$('snapshotSelect').value=version;
     window.PROJECTS.splice(0,window.PROJECTS.length,...JSON.parse(JSON.stringify(s.projects)));
+    if(typeof map!=='undefined'&&map)map.closePopup();
+    if(typeof selected==='number'&&!s.projects.some(p=>p.id===selected))selected=s.projects.some(p=>p.id===26)?26:s.projects[0].id;
+    if($('catalogTotal'))$('catalogTotal').textContent=String(s.projects.length);
     $('edition').textContent='Снапшот '+label(s.meta);
     $('snapshotTime').textContent='Время снапшота: '+label(s.meta)+'. Версия '+s.meta.version;
     const errors=s.projects.filter(p=>p.refreshState?.status==='error').length;
@@ -35,12 +38,12 @@
     const analytic=name==='analytics';$('catalogView').hidden=analytic;$('analyticsView').hidden=!analytic;
     $('catalogTab').setAttribute('aria-selected',String(!analytic));$('analyticsTab').setAttribute('aria-selected',String(analytic));
   }
-  async function fetchCSV(relative){
+  async function fetchCSV(relative,{allowSubset=false}={}){
     const url=new URL(relative,document.baseURI);url.searchParams.set('v',String(Date.now()));
     const response=await fetch(url,{cache:'no-store',credentials:'omit',signal:AbortSignal.timeout(20000)});
     if(!response.ok)throw Error('HTTP '+response.status);
     const text=await response.text();if(text.length>1000000||/^\s*</.test(text))throw Error('Вместо CSV получена другая страница.');
-    return CatalogCSV.decode(text,baseline);
+    return CatalogCSV.decode(text,baseline,{allowSubset});
   }
   async function bootstrap(){
     try{
@@ -52,7 +55,7 @@
       const results=await Promise.allSettled(manifest.snapshots.map(async entry=>{
         if(!/^snapshots\/[A-Za-z0-9_-]+\.csv$/.test(entry.url))throw Error('Неизвестный путь снапшота.');
         if(entry.version===current.meta.version){if(entry.createdAt!==current.meta.snapshotCreatedAt)throw Error('Дата снапшота не совпадает.');return;}
-        const s=await fetchCSV('data/'+entry.url);
+        const s=await fetchCSV('data/'+entry.url,{allowSubset:true});
         if(s.meta.version!==entry.version||s.meta.snapshotCreatedAt!==entry.createdAt)throw Error('Версия снапшота не совпадает с историей.');
         register(s);
       }));
@@ -71,7 +74,7 @@
   $('snapshotFiles').addEventListener('change',async event=>{
     if(busy)return;busy=true;let added=0;const failures=[];
     for(const file of [...event.target.files].slice(0,100)){
-      try{if(file.size>1000000)throw Error('файл больше 1 МБ');const snapshot=CatalogCSV.decode(await file.text(),baseline);const had=snapshots.has(snapshot.meta.version);register(snapshot);if(!had)added++;}
+      try{if(file.size>1000000)throw Error('файл больше 1 МБ');const snapshot=CatalogCSV.decode(await file.text(),baseline,{allowSubset:true});const had=snapshots.has(snapshot.meta.version);register(snapshot);if(!had)added++;}
       catch(error){failures.push(file.name+': '+error.message);}
     }
     $('importStatus').textContent='Добавлено версий: '+added+'. '+(failures.length?'Ошибки: '+failures.join('; '):'Файлы используются только в этой вкладке браузера.');

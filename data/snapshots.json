@@ -10,6 +10,11 @@
       "version": "20261130T231432Z-verified",
       "createdAt": "2026-11-30T23:14:32Z",
       "url": "snapshots/20261130T231432Z-verified.csv"
+    },
+    {
+      "version": "20261201T000211Z-expanded",
+      "createdAt": "2026-12-01T00:02:11Z",
+      "url": "snapshots/20261201T000211Z-expanded.csv"
     }
   ]
 }

@@ -1,7 +1,7 @@
 {
-  "checked": "2026-11-06",
-  "registry_as_of": "2026-09-30",
-  "registry": "https://www.anv.gub.uy/sites/default/files/2026-10/PROYECTOS_PROMOVIDOS_AL_20260930.xlsx",
+  "checked": "2026-11-30",
+  "registry_as_of": "2026-10-31",
+  "registry": "https://www.anv.gub.uy/sites/default/files/2026-11/PROYECTOS_PROMOVIDOS_AL_20261031.xlsx",
   "geolayer": "https://sit.mvot.gub.uy/arcgis/rest/services/05_MVOT/HABITAT_Y_VIVIENDA/MapServer/23",
   "projects": [
     {
@@ -311,6 +311,115 @@
         "individual_garages": 10,
         "zone": ""
       }
+    },
+    {
+      "name": "Rialto",
+      "evidence": {
+        "id": 1633,
+        "date": "15/08/2025",
+        "company": "EMPRENDIMIENTO RIALTO SAS",
+        "address": "Chaná 1954, 11200 Montevideo, Departamento de Montevideo, Uruguay",
+        "padron": 15343,
+        "homes": 50,
+        "garages": 29,
+        "individual_garages": 7,
+        "zone": "",
+        "mapping": "exact-address"
+      }
+    },
+    {
+      "name": "Arcadia",
+      "evidence": {
+        "id": 1650,
+        "date": "10/12/2024",
+        "company": "ALCIDES S.A.S.",
+        "address": "DR. JOAQUIN REQUENA 1518",
+        "padron": 21654,
+        "homes": 33,
+        "garages": 17,
+        "individual_garages": 0,
+        "zone": "",
+        "mapping": "exact-address"
+      }
+    },
+    {
+      "name": "Miraf Haedo 2",
+      "evidence": {
+        "id": 1958,
+        "date": "05/12/2025",
+        "company": "NUSTEY S.A.",
+        "address": "Eduardo Víctor Haedo 2184",
+        "padron": 21228,
+        "homes": 41,
+        "garages": 21,
+        "individual_garages": 0,
+        "zone": "",
+        "mapping": "exact-address"
+      }
+    },
+    {
+      "name": "BR2158",
+      "evidence": {
+        "id": 1741,
+        "date": "24/04/2025",
+        "company": "CRONELAR S.A.",
+        "address": "Coronel Brandzen 2158",
+        "padron": 21687,
+        "homes": 22,
+        "garages": 12,
+        "individual_garages": 0,
+        "zone": "",
+        "mapping": "exact-address"
+      }
+    },
+    {
+      "name": "Torre Alba",
+      "evidence": {
+        "id": 1366,
+        "date": "27/09/2023",
+        "company": "MEBA S.A.S.",
+        "address": "Avenida 18 de Julio 2214",
+        "padron": 21508,
+        "homes": 30,
+        "garages": 3,
+        "individual_garages": 0,
+        "zone": "C01",
+        "mapping": "exact-address"
+      }
+    },
+    {
+      "name": "Site Maldonado",
+      "evidence": {
+        "id": 1937,
+        "date": "27/11/2025",
+        "company": "SITE MALDONADO SAS",
+        "address": "Maldonado 1382",
+        "padron": 9180,
+        "homes": 40,
+        "garages": 20,
+        "individual_garages": 0,
+        "zone": "",
+        "mapping": "exact-address"
+      }
+    }
+  ],
+  "legalCheckedAt": "2026-11-30",
+  "preliminary_matches": [
+    {
+      "name": "OX Cordón",
+      "evidence": {
+        "id": 1616,
+        "date": "25/02/2025",
+        "company": "RZA SAS",
+        "address": "Dr. Juan A. Rodriguez, 11200 Montevideo, Departamento de Montevideo, Uruguay",
+        "padron": 432332,
+        "homes": 25,
+        "garages": 13,
+        "individual_garages": 0,
+        "zone": "",
+        "mapping": "probable"
+      },
+      "note": "Предварительное сопоставление с ANV №1616 по углу, координатам и числу квартир/гаражей; юридическую связь и padrón требуется подтвердить."
     }
   ]
 }
